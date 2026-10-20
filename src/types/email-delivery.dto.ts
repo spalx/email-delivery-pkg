@@ -5,8 +5,6 @@ export interface SendEmailDTO {
   to: string[];
   subject: string;
   body: string;
-  attachments?: Record<string, Blob>;
-  inline?: Record<string, Blob>;
   cc?: string[];
   bcc?: string[];
   replyTo?: string;
@@ -23,8 +21,9 @@ export const SendEmailDTOSchema = z.object({
   to: z.array(z.string('each to must be a string').min(1, 'each to cannot be empty'), 'to must be an array').min(1, 'to must not be empty'),
   subject: z.string('subject must be a string').min(1, 'subject cannot be empty'),
   body: z.string('body must be a string').min(1, 'body cannot be empty'),
-  attachments: z.record(z.string(), z.any()).optional(),
-  inline: z.record(z.string(), z.any()).optional(),
+  // Files are not supported: a Blob does not survive the JSON transport. Rejected so a send never goes out without them.
+  attachments: z.undefined('attachments are not supported').optional(),
+  inline: z.undefined('inline files are not supported').optional(),
   bcc: z.array(z.string('each bcc must be a string').min(1, 'each bcc cannot be empty'), 'bcc must be an array').optional(),
   cc: z.array(z.string('each cc must be a string').min(1, 'each cc cannot be empty'), 'cc must be an array').optional(),
   replyTo: z.string('replyTo must be a string').optional(),

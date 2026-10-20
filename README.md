@@ -28,11 +28,12 @@ appService.use(emailDeliveryService);
 | to | string[] | One or more recipient addresses |
 | subject | string | Email subject line |
 | body | string | HTML content of the email |
-| attachments | Record\<string, Blob\>, optional | Filename→Blob map for attachments |
-| inline | Record\<string, Blob\>, optional | Filename→Blob map for inline images |
 | cc | string[], optional | CC email addresses |
 | bcc | string[], optional | BCC email addresses |
 | replyTo | string, optional | Reply-To header address |
+
+Files are not supported. Since 2.0.0 a request carrying `attachments` or `inline` is rejected, and
+the email is not sent.
 
 ---
 
