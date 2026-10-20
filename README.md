@@ -28,12 +28,22 @@ appService.use(emailDeliveryService);
 | to | string[] | One or more recipient addresses |
 | subject | string | Email subject line |
 | body | string | HTML content of the email |
+| attachments | Record\<string, EmailFile\>, optional | File name → file, sent as attachments |
+| inline | Record\<string, EmailFile\>, optional | File name → file, sent inline (reference it in the body as `cid:<file name>`) |
 | cc | string[], optional | CC email addresses |
 | bcc | string[], optional | BCC email addresses |
 | replyTo | string, optional | Reply-To header address |
 
-Files are not supported. Since 2.0.0 a request carrying `attachments` or `inline` is rejected, and
-the email is not sent.
+### EmailFile interface
+
+| Key | Type | Notes |
+| - | - | - |
+| content_base64 | string | The file's bytes, base64-encoded (`buffer.toString('base64')`) |
+| content_type | string | MIME type, e.g. `application/pdf` |
+
+The files of one email may total at most `MAX_EMAIL_FILES_BYTES` (10 MB) once decoded. A request
+with an empty file name, empty or invalid base64, an empty content type, or more than 10 MB of files
+is rejected, and the email is not sent.
 
 ---
 
