@@ -33,6 +33,8 @@ appService.use(emailDeliveryService);
 | cc | string[], optional | CC email addresses |
 | bcc | string[], optional | BCC email addresses |
 | replyTo | string, optional | Reply-To header address |
+| trackClicks | boolean, optional | `false` turns click tracking off for this email, `true` turns it on. Left out, the provider domain's setting applies |
+| variables | Record\<string, string\>, optional | Custom variables sent with the email and returned on its delivery events |
 
 ### EmailFile interface
 
@@ -44,6 +46,11 @@ appService.use(emailDeliveryService);
 The files of one email may total at most `MAX_EMAIL_FILES_BYTES` (10 MB) once decoded. A request
 with an empty file name, empty or invalid base64, an empty content type, or more than 10 MB of files
 is rejected, and the email is not sent.
+
+Each variable name is 1–64 letters, digits, `_` or `-`, and each value is a string. Names and values
+together may total at most `MAX_EMAIL_VARIABLES_BYTES` (4 KB, counted as UTF-8). A request that
+breaks either rule is rejected, and the email is not sent. The provider may return a value that looks
+like JSON as a parsed value on its delivery events (`"2"` as `2`), so read them tolerantly.
 
 ---
 
