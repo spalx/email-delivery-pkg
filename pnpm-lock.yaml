@@ -12,11 +12,11 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0
       '@spalx/service-discovery-pkg':
-        specifier: ^1.0.8
-        version: 1.0.8
+        specifier: ^1.0.9
+        version: 1.0.9
       '@spalx/transport-pkg':
-        specifier: ^1.3.1
-        version: 1.3.1
+        specifier: ^1.4.0
+        version: 1.4.0
       zod:
         specifier: ^4.6.5
         version: 4.6.5
@@ -53,11 +53,11 @@ packages:
   '@spalx/rest-pkg@1.0.8':
     resolution: {integrity: sha512-Y14dMhhiXBTpWz7T/3EJDn1de9Rm0QpxWml9tdPhGV3RSakNS5ICr1fxq0Na+q8SpHOBpYYWN1h0Osod4L+dnQ==}
 
-  '@spalx/service-discovery-pkg@1.0.8':
-    resolution: {integrity: sha512-uJelN8By8/RpxszZeECMxMuy3EyrzTSBTIVeejxS0sFWDaMevSJW6POxRA7ZE5W4yIrxGdUd/7wFgUPmXMHnKw==}
+  '@spalx/service-discovery-pkg@1.0.9':
+    resolution: {integrity: sha512-HXuLeE0hdVP8pbkJ10rqdQgDhdfGbTAFIYPQmUc/DvgW2mQieaEf/X1FG4JeTzLEYX/Ve330gQi5l7o39O12NA==}
 
-  '@spalx/transport-pkg@1.3.1':
-    resolution: {integrity: sha512-pMr2nqXSo8DWUxp7MHzDhlznNgVNrMaU/Z49cfiBfEOZNMGnl0LVWQbSaKi7WwcQdQvYNbnj5SVvQwU9QgPunw==}
+  '@spalx/transport-pkg@1.4.0':
+    resolution: {integrity: sha512-50kWlmNxZC3p+DMpEY69v/k0Fa8/prLbBydibxvmtPZvUX9lNh/8iqhVkh7LrwC2VYX3hKd1/lT25zUVZ+D1Zg==}
 
   '@types/node@22.20.3':
     resolution: {integrity: sha512-DZmzkmwHzXrLPAXPyKNDzlIwMMUZCVacoD25ywdy5YTKGbOx/2ld+Q38Im2zJ0vBuZP5Prd3VZutKZyXwkOS8A==}
@@ -401,14 +401,14 @@ snapshots:
       qs: 6.16.0
       zod: 4.6.5
 
-  '@spalx/service-discovery-pkg@1.0.8':
+  '@spalx/service-discovery-pkg@1.0.9':
     dependencies:
       '@spalx/app-life-cycle-pkg': 1.1.0
       '@spalx/common-loggers-pkg': 1.0.5
-      '@spalx/transport-pkg': 1.3.1
+      '@spalx/transport-pkg': 1.4.0
       zod: 4.6.5
 
-  '@spalx/transport-pkg@1.3.1':
+  '@spalx/transport-pkg@1.4.0':
     dependencies:
       '@spalx/app-life-cycle-pkg': 1.1.0
       '@spalx/rest-pkg': 1.0.8
